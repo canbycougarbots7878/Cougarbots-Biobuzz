@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.src;
 import java.util.ArrayList;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import org.firstinspires.ftc.teamcode.lib.SmartDriveBase;
 import java.util.Random;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
@@ -9,6 +10,7 @@ import java.util.concurrent.TimeUnit;
 @TeleOp(name="rock, paper, scissors (use at competitions)", group="Basic")
 public class RockPaperScissors extends LinearOpMode {
 
+    SmartDriveBase drive_base = null;
     String player1 = "paper";
     String player2 = "scissors";
     int player1_wins = 0;
@@ -137,21 +139,24 @@ public class RockPaperScissors extends LinearOpMode {
                 }else if (Objects.equals(player2, "Gun")){
                     telemetry.addLine("Player2 Wins!!");
                     player2_wins += 1;
-                    player2_wins += 1;
+                    player2_Guns += 1;
                 } else {
                     telemetry.addLine("player2 Wins!!");
                     player2_wins += 1;
                 }
+                if (player1_wins > 100 && player1_wins < 110){
+                    DoVictoryDance();
+                }
+                if (player2_wins > 100 && player2_wins < 110){
+                    DoVictoryDance();
+                }
 
-
-                player1 = "paper";
-                player2 = "scissors";
 
                 //prints witch each player chose and how many wins each player has as well as ties
                 telemetry.addData("player1", player1);
                 telemetry.addData("player2", player2);
-                telemetry.addData("player1 Gun", randombuttons1);
-                telemetry.addData("player2 Gun", randombuttons2);
+                telemetry.addData("player1 Gun", random1);
+                telemetry.addData("player2 Gun", random2);
                 telemetry.addData("player1 Wins", player1_wins);
                 telemetry.addData("player2 Wins", player2_wins);
                 telemetry.addData("Ties", Ties);
@@ -163,5 +168,12 @@ public class RockPaperScissors extends LinearOpMode {
 
             telemetry.update();
         }
+
+    }
+    public void DoVictoryDance(){
+        drive_base.turn(76);
+        drive_base.turn(-55);
+        drive_base.turn(360);
+        drive_base.turn(-360);
     }
 }
