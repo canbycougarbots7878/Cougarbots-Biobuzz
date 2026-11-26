@@ -78,7 +78,7 @@ public class SmartDriveBase extends DriveBase {
     }
 
     public void globalMoveWithController(Gamepad gamepad, boolean control_turn) {
-        double speed_mod = (gamepad.right_bumper ? 1.0 : 0.6);
+        double speed_mod = 0.6;
         double forward = - gamepad.left_stick_y * speed_mod;
         double right = gamepad.left_stick_x * speed_mod;
         double clockwise = - gamepad.right_stick_x * speed_mod;

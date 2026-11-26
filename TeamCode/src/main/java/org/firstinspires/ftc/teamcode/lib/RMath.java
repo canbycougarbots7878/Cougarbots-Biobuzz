@@ -9,8 +9,7 @@ public class RMath {
         return a - floor(a * b) / b;
     }
     public static double angleDifference(double a, double b) {
-        double angle = abs(a - b);
-        if(angle > PI) return 2 * PI - angle;
-        return mod(angle,2 * PI);
+        double diff = mod(b - a + PI, 2 * PI) - PI;
+        return diff;
     }
 }

@@ -78,10 +78,11 @@ public class DriveBase {
     public void stop() {
         move(0,0,0);
     }
-    public void moveWithController(Gamepad gamepad, double speed_mod) {
+    public void moveWithController(Gamepad gamepad, boolean control_turn) {
+        final double speed_mod = 0.5;
         this.forward = - gamepad.left_stick_y * speed_mod;
         this.right = gamepad.left_stick_x * speed_mod;
-        this.clockwise = - gamepad.right_stick_x * speed_mod;
+        if(control_turn) this.clockwise = - gamepad.right_stick_x * speed_mod;
         this.updateMovement();
     }
 }

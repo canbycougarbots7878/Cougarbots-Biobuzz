@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Positioning {
-    SparkFunOTOS otos = null;
+    public SparkFunOTOS otos = null;
     IMU imu = null;
 
     AprilTagProcessor aprilTag;

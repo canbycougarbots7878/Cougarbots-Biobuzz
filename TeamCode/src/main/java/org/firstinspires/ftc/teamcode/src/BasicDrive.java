@@ -25,7 +25,7 @@ public class BasicDrive extends LinearOpMode {
                 drive_base.globalMoveWithController(gamepad1,true);
             }
             else {
-                drive_base.moveWithController(gamepad1,0.4);
+                drive_base.moveWithController(gamepad1,true);
             }
 
             if(gamepad1.xWasPressed()) {
