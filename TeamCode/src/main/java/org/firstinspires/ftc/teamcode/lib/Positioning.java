@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Positioning {
-    SparkFunOTOS otos = null;
+    public SparkFunOTOS otos = null;
     IMU imu = null;
 
     AprilTagProcessor aprilTag;
@@ -70,7 +70,6 @@ public class Positioning {
     }
 
     // IMU functions
-
     public YawPitchRollAngles getOrientation() {
         YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
         YawPitchRollAngles orientation_radians = new YawPitchRollAngles(

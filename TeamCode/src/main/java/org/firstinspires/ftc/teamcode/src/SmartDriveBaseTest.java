@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.src;
 
+import static java.lang.Math.atan2;
 import static java.lang.Math.sqrt;
 
 import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
@@ -12,8 +13,10 @@ import java.util.concurrent.TimeUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.lib.DriveBase;
 import org.firstinspires.ftc.teamcode.lib.Positioning;
+import org.firstinspires.ftc.teamcode.lib.RMath;
 import org.firstinspires.ftc.teamcode.lib.SmartDriveBase;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
@@ -26,20 +29,40 @@ public class SmartDriveBaseTest extends LinearOpMode {
     @Override
     public void runOpMode() {
         drive_base = new SmartDriveBase(hardwareMap);
+        drive_base.positioning.setPose(new SparkFunOTOS.Pose2D(0,0,1.5708));
+        SparkFunOTOS.Pose2D aim_target = new SparkFunOTOS.Pose2D(0,0,0);
 
         waitForStart();
         while (opModeIsActive()) {
-            if(gamepad1.x) {
-                AprilTagClusterDetection scoring = drive_base.positioning.lookForAprilTagCluster("BLUE SCORING");
-                if(scoring != null) {
-                    double x = scoring.ftcPose.x;
-                    double bearing = scoring.ftcPose.bearing;
-                    drive_base.strafe(falloff(-x,10) * 0.6);
-                    drive_base.turn(falloff(-bearing,10) * 0.1);
-                }
+            AprilTagClusterDetection scoring = drive_base.positioning.lookForAprilTagCluster("BLUE SCORING");
+            SparkFunOTOS.Pose2D pose = drive_base.positioning.getPose();
+
+            double dx = aim_target.x - pose.x;
+            double dy = aim_target.y - pose.y;
+            double angle_to_target = Math.atan2(dy,dx);
+
+            if(scoring != null) {
+                telemetry.addLine("----- AprilTag -----");
+                telemetry.addData("Bearing",scoring.ftcPose.bearing);
             }
 
-            drive_base.positioning.telemetryAprilTag(telemetry);
+            if(gamepad1.x) {
+                drive_base.turn(-angle_to_target * 0.1);
+            }
+
+            if(gamepad1.y) {
+                drive_base.positioning.setPose(new SparkFunOTOS.Pose2D(0,0,1.5708));
+            }
+
+            drive_base.moveWithController(gamepad1,!gamepad1.x);
+
+
+            telemetry.addData("Angle to target",Math.atan2(dy,dx));
+
+            telemetry.addLine("----- OTOS -----");
+            telemetry.addData("X",pose.x);
+            telemetry.addData("Y",pose.y);
+            telemetry.addData("H",pose.h);
             telemetry.update();
         }
     }
