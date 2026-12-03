@@ -42,7 +42,7 @@ public class BasicAuto extends LinearOpMode {
                 drive_base.driveToTarget();
                 if(drive_base.distanceToTarget() < 4) {
                     stage++;
-                    drive_base.setTarget(new SparkFunOTOS.Pose2D(-91.6181244655776, 10, 90));
+                    drive_base.setTarget(new SparkFunOTOS.Pose2D(-91.6181244655776, 4, 90));
                 }
             }
             if(stage == 1) {

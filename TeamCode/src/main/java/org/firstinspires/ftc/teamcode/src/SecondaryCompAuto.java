@@ -53,11 +53,10 @@ public class SecondaryCompAuto extends LinearOpMode {
             telemetry.addData("h", pose.h);
             telemetry.update();
 
-            if (pose.y > 28 && pose.x < 2 && pose.x > -2 && step == 0) { //when the robot reaches target y then checks if the x hasn't changed a significant amount then it stops and is strafes left
+            if (pose.y > 28 && step == 0) { //when the robot reaches target y then checks if the x hasn't changed a significant amount then it stops and is strafes left
                 drive_base.stop();
                 drive_base.strafe(-0.55);
                 step = 1;
-
             }
             if (pose.x < -75 && step == 1) { //when robot reaches target x then it stops
                 drive_base.stop();

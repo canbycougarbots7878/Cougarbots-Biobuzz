@@ -9,13 +9,14 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 //import math;
 import org.firstinspires.ftc.teamcode.lib.SmartDriveBase;
+import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
 @SuppressWarnings("unused")//not all tho
 @TeleOp(name="Competition: TeleOp", group="Basic")
 public class CompTeleop extends LinearOpMode {
     SmartDriveBase drive_base = null;
     DcMotor intake_motor = null;
-    DcMotor mover_motor = null;
+    DcMotor transfer_motor = null;
     DcMotorEx launcher_motor = null;
     Servo stopper = null;
 
@@ -27,21 +28,28 @@ public class CompTeleop extends LinearOpMode {
         drive_base = new SmartDriveBase(hardwareMap);
         intake_motor = hardwareMap.get(DcMotor.class, "intake");
         intake_motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        mover_motor = hardwareMap.get(DcMotor.class, "mover");
+        transfer_motor = hardwareMap.get(DcMotor.class, "mover");
         launcher_motor = hardwareMap.get(DcMotorEx.class, "launcher");
         launcher_motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         waitForStart();
         while (opModeIsActive()) {
-            if(prm_mode) {
-                drive_base.globalMoveWithController(gamepad1,true);
-            }
-            else {
-                drive_base.moveWithController(gamepad1,1.0);
-            }
-
             if(gamepad1.xWasPressed()) {
                 prm_mode = !prm_mode;
+            }
+
+            if(gamepad1.y) {
+                AprilTagClusterDetection cluster = drive_base.positioning.lookForAprilTagCluster("BLUE SCORING");
+                if(cluster != null) {
+                    drive_base.turn(falloff(cluster.ftcPose.bearing,30) * 0.4);
+                }
+            }
+
+            if(prm_mode) {
+                drive_base.globalMoveWithController(gamepad1,!gamepad1.y);
+            }
+            else {
+                drive_base.moveWithController(gamepad1,!gamepad1.y);
             }
 
             if(gamepad1.rightTriggerWasPressed()) {
@@ -55,15 +63,15 @@ public class CompTeleop extends LinearOpMode {
             }
 
             if(gamepad1.leftTriggerWasPressed()) {
-                mover_motor.setPower(0.5);
+                transfer_motor.setPower(1);
                 intake_motor.setPower(0.5);
             }
             else if(gamepad1.leftBumperWasPressed()) {
-                mover_motor.setPower(-0.5);
+                transfer_motor.setPower(-1);
                 intake_motor.setPower(-0.5);
             }
             else if(gamepad1.leftBumperWasReleased() || gamepad1.leftTriggerWasReleased()) {
-                mover_motor.setPower(0);
+                transfer_motor.setPower(0);
                 intake_motor.setPower(0);
             }
 
@@ -87,5 +95,10 @@ public class CompTeleop extends LinearOpMode {
             else telemetry.addLine("Robot Relative Movement");
             telemetry.update();
         }
+    }
+    public double falloff(double x, double t) {
+        double magnitude = Math.abs(x);
+        double direction = Math.signum(x);
+        return Math.min(1,magnitude/t) * direction;
     }
 }
