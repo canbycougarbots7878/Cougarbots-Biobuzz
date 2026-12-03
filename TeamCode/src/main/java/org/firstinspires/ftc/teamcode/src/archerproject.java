@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.lib.SmartDriveBase;
 
-@TeleOp(name="archer project", group="Basic")
+@TeleOp(name="archers project", group="Basic")
 public class archerproject extends LinearOpMode {
     SmartDriveBase drive_base = null;
     int step = 0;

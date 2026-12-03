@@ -7,7 +7,8 @@ import java.util.Random;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 @SuppressWarnings("unused")
-@TeleOp(name="rock, paper, scissors (use at competitions)", group="Basic")
+@TeleOp(name="rock, paper, scissors (always use at competitions)", group="Basic")
+
 public class RockPaperScissors extends LinearOpMode {
 
     SmartDriveBase drive_base = null;
@@ -162,7 +163,9 @@ public class RockPaperScissors extends LinearOpMode {
                 telemetry.addData("Ties", Ties);
                 telemetry.addData("player1 Guns", player1_Guns);
                 telemetry.addData("player2 Guns", player2_Guns);
-
+                TimeUnit.MILLISECONDS.sleep(250);
+                if (Objects.equals(player1, "Gun")){player1 = "paper";}
+                if (Objects.equals(player2, "Gun")){player2 = "scissors";}
 
             }
 
