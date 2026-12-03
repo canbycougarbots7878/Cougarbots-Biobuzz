@@ -2,9 +2,11 @@ package org.firstinspires.ftc.teamcode.src;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
 //import math;
 import org.firstinspires.ftc.teamcode.lib.SmartDriveBase;
 
@@ -15,6 +17,7 @@ public class CompTeleop extends LinearOpMode {
     DcMotor intake_motor = null;
     DcMotor mover_motor = null;
     DcMotorEx launcher_motor = null;
+    Servo stopper = null;
 
     boolean prm_mode = true;
     double launcher_power = 0.65;
@@ -69,6 +72,11 @@ public class CompTeleop extends LinearOpMode {
             }
             if(gamepad1.dpadDownWasPressed()) {
                 launcher_power -= 0.05;
+            }
+            if (gamepad1.bWasPressed()) {
+                stopper.setPosition(gamepad1.right_trigger);
+
+
             }
 
             drive_base.positioning.telemetryPose(telemetry);

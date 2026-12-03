@@ -23,7 +23,7 @@ public class OtosReader extends LinearOpMode {
     @Override
     public void runOpMode() {
         positioning = new Positioning(hardwareMap);
-
+        int tickTest = 0;
         while (opModeIsActive()) {
             SparkFunOTOS.Pose2D pose = positioning.getPose();
             YawPitchRollAngles angles = positioning.getOrientation();
@@ -34,6 +34,10 @@ public class OtosReader extends LinearOpMode {
             telemetry.addData("h", pose.h);
             telemetry.addLine("----- IMU -----");
             telemetry.addData("yaw",angles.getYaw());
+            telemetry.addLine();
+            telemetry.addLine();
+            telemetry.addData("tick test", tickTest);
+            tickTest += 1;
             telemetry.update();
         }
     }
