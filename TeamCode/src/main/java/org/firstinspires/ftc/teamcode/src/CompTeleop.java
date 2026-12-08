@@ -22,6 +22,7 @@ public class CompTeleop extends LinearOpMode {
 
     boolean prm_mode = true;
     double launcher_power = 0.65;
+    boolean stopping = false;
 
     @Override
     public void runOpMode() {
@@ -31,6 +32,7 @@ public class CompTeleop extends LinearOpMode {
         transfer_motor = hardwareMap.get(DcMotor.class, "mover");
         launcher_motor = hardwareMap.get(DcMotorEx.class, "launcher");
         launcher_motor.setDirection(DcMotorSimple.Direction.REVERSE);
+        stopper = hardwareMap.get(Servo.class, "stopper");
 
         waitForStart();
         while (opModeIsActive()) {
@@ -84,8 +86,15 @@ public class CompTeleop extends LinearOpMode {
             if (gamepad1.bWasPressed()) {
                 stopper.setPosition(gamepad1.right_trigger);
                 telemetry.addData("right_trigger",gamepad1.right_trigger);
-
-
+                stopping = !stopping;
+            }
+            if(stopping) {
+                // Stopper should be down to block incoming balls
+                stopper.setPosition(1);
+            }
+            else {
+                // Stopper should be up, and balls can pass through
+                stopper.setPosition(0);
             }
 
             drive_base.positioning.telemetryPose(telemetry);
