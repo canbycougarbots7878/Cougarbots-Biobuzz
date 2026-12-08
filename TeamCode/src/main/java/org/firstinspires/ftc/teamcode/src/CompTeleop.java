@@ -83,6 +83,7 @@ public class CompTeleop extends LinearOpMode {
             }
             if (gamepad1.bWasPressed()) {
                 stopper.setPosition(gamepad1.right_trigger);
+                telemetry.addData("right_trigger",gamepad1.right_trigger);
 
 
             }

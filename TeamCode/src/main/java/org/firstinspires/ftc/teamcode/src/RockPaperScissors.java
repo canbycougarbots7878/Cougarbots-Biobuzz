@@ -6,7 +6,7 @@ import java.util.Random;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 @SuppressWarnings("unused")
-@TeleOp(name="rock, paper, scissors (use at competitions)", group="Basic")
+@TeleOp(name="rock, paper, scissors (don't use at competitions)", group="Basic")
 public class RockPaperScissors extends LinearOpMode {
 
     String player1 = "paper";
