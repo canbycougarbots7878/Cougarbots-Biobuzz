@@ -32,6 +32,8 @@ public class Tic_Tac_Toe extends LinearOpMode {
 
             if (Objects.equals(Board[3][0], "      ") && row == 1 && collum == 1 && gamepad1.xWasPressed() && active_gamepad == gamepad1){
                 Board[3][0] = "  x  ";
+            }else if (Objects.equals(Board[3][1], "      ") && row == 1 && collum == 2 && gamepad1.xWasPressed() && active_gamepad == gamepad1) {
+                Board[3][0] = "  x  ";
             }
 
             if (gamepad1.xWasPressed() || gamepad1.aWasPressed()){
