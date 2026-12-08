@@ -29,40 +29,25 @@ public class SmartDriveBaseTest extends LinearOpMode {
     @Override
     public void runOpMode() {
         drive_base = new SmartDriveBase(hardwareMap);
-        drive_base.positioning.setPose(new SparkFunOTOS.Pose2D(0,0,1.5708));
-        SparkFunOTOS.Pose2D aim_target = new SparkFunOTOS.Pose2D(0,0,0);
 
         waitForStart();
         while (opModeIsActive()) {
-            AprilTagClusterDetection scoring = drive_base.positioning.lookForAprilTagCluster("BLUE SCORING");
+            drive_base.moveWithController(gamepad1,false);
+
             SparkFunOTOS.Pose2D pose = drive_base.positioning.getPose();
-
-            double dx = aim_target.x - pose.x;
-            double dy = aim_target.y - pose.y;
-            double angle_to_target = Math.atan2(dy,dx);
-
-            if(scoring != null) {
-                telemetry.addLine("----- AprilTag -----");
-                telemetry.addData("Bearing",scoring.ftcPose.bearing);
+            double current_heading = drive_base.positioning.getOrientation().getYaw();
+            double target_heading = Math.atan2(pose.y,pose.x);
+            double delta = RMath.angleDifference(target_heading,current_heading);
+            if(gamepad1.right_bumper) {
+                drive_base.turn(falloff(delta,0.01)*0.4);
+            }
+            else {
+                drive_base.turn(0);
             }
 
-            if(gamepad1.x) {
-                drive_base.turn(-angle_to_target * 0.1);
-            }
-
-            if(gamepad1.y) {
-                drive_base.positioning.setPose(new SparkFunOTOS.Pose2D(0,0,1.5708));
-            }
-
-            drive_base.moveWithController(gamepad1,!gamepad1.x);
-
-
-            telemetry.addData("Angle to target",Math.atan2(dy,dx));
-
-            telemetry.addLine("----- OTOS -----");
-            telemetry.addData("X",pose.x);
-            telemetry.addData("Y",pose.y);
-            telemetry.addData("H",pose.h);
+            drive_base.positioning.telemetryPose(telemetry);
+            telemetry.addData("Heading",current_heading);
+            telemetry.addData("Delta",delta);
             telemetry.update();
         }
     }
