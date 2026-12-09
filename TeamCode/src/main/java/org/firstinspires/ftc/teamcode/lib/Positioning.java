@@ -34,10 +34,10 @@ public class Positioning {
     public Positioning(HardwareMap hardwareMap) {
         otos = hardwareMap.get(SparkFunOTOS.class, "otos");
         otos.resetTracking();
-        otos.calibrateImu();
         otos.setLinearUnit(DistanceUnit.CM);
         otos.setAngularUnit(AngleUnit.RADIANS);
-        otos.setOffset(new SparkFunOTOS.Pose2D(-0.0762,0,0));
+        otos.setOffset(new SparkFunOTOS.Pose2D(0,16,0));
+        otos.calibrateImu();
         imu = hardwareMap.get(IMU.class, "imu");
         IMU.Parameters params = new IMU.Parameters(
                 new RevHubOrientationOnRobot(
@@ -46,6 +46,7 @@ public class Positioning {
                 )
         );
         imu.initialize(params);
+        imu.resetYaw();
 
         initAprilTag(hardwareMap);
         timeSinceLastScan = new ElapsedTime();
@@ -80,6 +81,9 @@ public class Positioning {
                 orientation.getAcquisitionTime()
         );
         return orientation_radians;
+    }
+    public void resetOrientation() {
+        imu.resetYaw();
     }
 
     // Apriltag functions
