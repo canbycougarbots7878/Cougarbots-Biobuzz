@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.src;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -21,8 +20,9 @@ public class CompTeleop extends LinearOpMode {
     Servo stopper = null;
 
     boolean prm_mode = true;
-    double launcher_power = 0.65;
+    int launcher_speed = 1200;
     boolean stopping = false;
+    double stopper_close_position = 0;
 
     @Override
     public void runOpMode() {
@@ -38,6 +38,9 @@ public class CompTeleop extends LinearOpMode {
         while (opModeIsActive()) {
             if(gamepad1.xWasPressed()) {
                 prm_mode = !prm_mode;
+            }
+            if(gamepad1.startWasPressed()) {
+                drive_base.positioning.resetOrientation();
             }
 
             if(gamepad1.y) {
@@ -55,13 +58,13 @@ public class CompTeleop extends LinearOpMode {
             }
 
             if(gamepad1.rightTriggerWasPressed()) {
-                launcher_motor.setPower(launcher_power);
+                launcher_motor.setVelocity(launcher_speed);
             }
             else if(gamepad1.rightBumperWasPressed()) {
                 launcher_motor.setPower(-0.5);
             }
             else if(gamepad1.rightBumperWasReleased() || gamepad1.rightTriggerWasReleased()) {
-                launcher_motor.setPower(0);
+                launcher_motor.setVelocity(0);
             }
 
             if(gamepad1.leftTriggerWasPressed()) {
@@ -78,29 +81,30 @@ public class CompTeleop extends LinearOpMode {
             }
 
             if(gamepad1.dpadUpWasPressed()) {
-                launcher_power += 0.05;
+                launcher_speed += 10;
             }
             if(gamepad1.dpadDownWasPressed()) {
-                launcher_power -= 0.05;
+                launcher_speed -= 10;
             }
             if (gamepad1.bWasPressed()) {
                 stopper.setPosition(gamepad1.right_trigger);
-                telemetry.addData("right_trigger",gamepad1.right_trigger);
                 stopping = !stopping;
             }
-            if(stopping) {
+            if(launcher_motor.getVelocity() >= launcher_speed) {
                 // Stopper should be down to block incoming balls
                 stopper.setPosition(1);
+                transfer_motor.setPower(1);
             }
             else {
                 // Stopper should be up, and balls can pass through
-                stopper.setPosition(0);
+                stopper.setPosition(stopper_close_position);
             }
 
             drive_base.positioning.telemetryPose(telemetry);
             telemetry.addData("Clusters Detected",drive_base.positioning.getAprilTagCount());
-            telemetry.addData("Launcher Power",launcher_power);
-            telemetry.addData("Launcher Speed",launcher_motor.getVelocity());
+            telemetry.addData("Launcher Target Speed", launcher_speed);
+            telemetry.addData("Launcher Current Speed",launcher_motor.getVelocity());
+            telemetry.addData("Right Trigger",gamepad1.right_trigger);
             if(prm_mode) telemetry.addLine("Player Relative Movement");
             else telemetry.addLine("Robot Relative Movement");
             telemetry.update();
