@@ -29,14 +29,21 @@ public class BasicAuto extends LinearOpMode {
     int stage = 0;
 
     @Override
-    public void runOpMode() {
+    public void runOpMode() throws InterruptedException {
         drive_base = new SmartDriveBase(hardwareMap);
-        SparkFunOTOS.Pose2D starting_pose = new SparkFunOTOS.Pose2D(0,0, 0);
+        SparkFunOTOS.Pose2D starting_pose = new SparkFunOTOS.Pose2D(0, 0, 0);
         drive_base.positioning.setPose(starting_pose);
         waitForStart();
         drive_base.setTarget(new SparkFunOTOS.Pose2D(-91.6181244655776, 0, 90));
-
+        drive_base.drive(0.05);
+        drive_base.strafe(-0.35);
+        TimeUnit.SECONDS.sleep(2);
+        drive_base.stop();
+        drive_base.drive(-0.1);
+        TimeUnit.MILLISECONDS.sleep(500);
+        drive_base.stop();
         while (opModeIsActive()) {
+            /*
             if(stage == 0) {
                 telemetry.addLine("Robot is moving... (0/2 checkpoints)");
                 drive_base.driveToTarget();
@@ -59,13 +66,7 @@ public class BasicAuto extends LinearOpMode {
             drive_base.positioning.telemetryPose(telemetry);
             telemetry.update();
         }
-
-    }
-    public double distance(double x1, double x2, double y1, double y2) {
-        double dx = x2 - x1;
-        double dy = y2 - y1;
-        final double distance = sqrt(dx*dx + dy*dy);
-
-        return distance;
+        */
+        }
     }
 }
