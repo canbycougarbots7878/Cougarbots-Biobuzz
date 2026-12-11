@@ -19,7 +19,6 @@ public class CompTeleop extends LinearOpMode {
     DcMotor transfer_motor = null;
     DcMotorEx launcher_motor = null;
     Servo stopper = null;
-
     ServoLED led = null;
 
     boolean prm_mode = true;
