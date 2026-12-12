@@ -36,7 +36,7 @@ public class Positioning {
         otos.resetTracking();
         otos.setLinearUnit(DistanceUnit.CM);
         otos.setAngularUnit(AngleUnit.RADIANS);
-        otos.setOffset(new SparkFunOTOS.Pose2D(0,16,0));
+        otos.setOffset(new SparkFunOTOS.Pose2D(-0.12,13.608,0));
         otos.calibrateImu();
         imu = hardwareMap.get(IMU.class, "imu");
         IMU.Parameters params = new IMU.Parameters(
